@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Free Dizz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #000000 0%, #1a0000 30%, #330000 70%, #660000 100%);
+            color: #f1f1f1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Particle Effect */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        /* Glowing effect */
+        .glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 0, 0, 0.3) 0%, rgba(255, 0, 0, 0) 70%);
+            filter: blur(40px);
+            z-index: -1;
+            animation: moveGlow 15s infinite alternate ease-in-out;
+        }
+        
+        .glow-1 {
+            top: 10%;
+            left: 10%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 100, 100, 0.2) 0%, rgba(255, 0, 0, 0) 70%);
+        }
+        
+        .glow-2 {
+            bottom: 10%;
+            right: 10%;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(255, 50, 50, 0.25) 0%, rgba(255, 0, 0, 0) 70%);
+            animation-delay: 5s;
+        }
+        
+        @keyframes moveGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 30px) scale(1.1); }
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(15px);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.2), 0 0 40px rgba(255, 0, 0, 0.1);
+            padding: 25px 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 50, 50, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .video-container {
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto 25px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255, 50, 50, 0.3);
+        }
+        
+        video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .header {
+            margin-bottom: 25px;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            color: #ff3333;
+            margin-bottom: 12px;
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #ff3333, #ff6666);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            color: #ff9999;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+        
+        .message-box {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        
+        .message-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1rem;
+            color: #ffcccc;
+        }
+        
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255, 50, 50, 0.3);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #ff3333;
+            box-shadow: 0 0 0 3px rgba(255, 51, 51, 0.3);
+        }
+        
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .send-btn, .clear-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            min-width: 150px;
+        }
+        
+        .send-btn {
+            background: linear-gradient(to right, #ff3333, #cc0000);
+            color: white;
+        }
+        
+        .send-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(255, 0, 0, 0.4);
+        }
+        
+        .send-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .clear-btn {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ffcccc;
+            border: 2px solid rgba(255, 100, 100, 0.3);
+        }
+        
+        .clear-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .status-container {
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 25px;
+            text-align: left;
+            display: none;
+            border-left: 4px solid #ff3333;
+        }
+        
+        .status-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .status-title {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: #ff3333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .status-message {
+            color: #ffcccc;
+            line-height: 1.4;
+            font-size: 0.95rem;
+        }
+        
+        .status-success {
+            border-left-color: #00cc66;
+        }
+        
+        .status-error {
+            border-left-color: #ff3333;
+        }
+        
+        .status-loading {
+            border-left-color: #ff9933;
+        }
+        
+        .loader {
+            display: none;
+            margin: 20px auto;
+            text-align: center;
+        }
+        
+        .loader.active {
+            display: block;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 51, 51, 0.2);
+            border-top-color: #ff3333;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            color: #ff9999;
+            font-size: 0.85rem;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 100, 100, 0.2);
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .char-count {
+            text-align: right;
+            margin-top: 6px;
+            color: #ff9999;
+            font-size: 0.85rem;
+        }
+        
+        .char-count.warning {
+            color: #ff9933;
+        }
+        
+        .char-count.danger {
+            color: #ff3333;
+        }
+        
+        .countdown-timer {
+            font-size: 0.9rem;
+            margin-top: 5px;
+            color: #ff9933;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+            
+            .button-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .send-btn, .clear-btn {
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            .video-container {
+                margin-bottom: 20px;
+            }
+            
+            h1 {
+                font-size: 1.6rem;
+            }
+            
+            .subtitle {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Glowing Effects -->
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    
+    <!-- Particle Container -->
+    <div id="particles-js"></div>
+    
+    <div class="container">
+        <!-- Video -->
+        <div class="video-container">
+            <video id="bgVideo" autoplay muted loop playsinline>
+                <!-- Video placeholder - ganti dengan REQ.MP4 di server Anda -->
+                <source src="DIZZ.MP4" type="video/mp4">
+                <source src="DIZZ.MP4" type="video/mp4">
+                Browser Anda tidak mendukung tag video.
+            </video>
+        </div>
+        
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-fire"></i>
+            </div>
+            <h1>Request Free Dizz</h1>
+            <p class="subtitle">Silahkan Request Sesuka Kalian Asal Masuk Akal Dan Tidak Melanggar Hukum Yaa.</p>
+        </div>
+        
+        <div class="message-box">
+            <label class="message-label" for="message">
+                <i class="fas fa-edit"></i> Tulis Request Anda:
+            </label>
+            <textarea id="message" placeholder="Tulis request Anda di sini..."></textarea>
+            <div id="charCount" class="char-count">0/2000 karakter</div>
+        </div>
+        
+        <div class="button-container">
+            <button id="sendButton" class="send-btn">
+                <i class="fas fa-paper-plane"></i> Kirim Request
+            </button>
+            <button id="clearButton" class="clear-btn">
+                <i class="fas fa-eraser"></i> Hapus
+            </button>
+        </div>
+        
+        <!-- Countdown Timer -->
+        <div id="countdownTimer" class="countdown-timer" style="display: none;"></div>
+        
+        <div class="loader" id="loader">
+            <div class="spinner"></div>
+            <p>Mengirim request...</p>
+        </div>
+        
+        <div id="statusContainer" class="status-container">
+            <div class="status-title">
+                <i class="fas fa-info-circle"></i> Status
+            </div>
+            <div class="status-message" id="statusMessage">Request Free Dizz Siap Dipakai Oleh Anda Sekalian.</div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Request Free By Kenshi Dizz</p>
+    </div>
+
+    <!-- Particles.js Library -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        // Konfigurasi API
+        const BOT_TOKEN = "8315250846:AAHF1PQJSul1jRVNqo194MZltInfY0zuXbQ";
+        const OWNER_ID = "7344052223";
+        
+        // Elemen DOM
+        const messageTextarea = document.getElementById('message');
+        const sendButton = document.getElementById('sendButton');
+        const clearButton = document.getElementById('clearButton');
+        const loader = document.getElementById('loader');
+        const statusContainer = document.getElementById('statusContainer');
+        const statusMessage = document.getElementById('statusMessage');
+        const charCount = document.getElementById('charCount');
+        const countdownTimer = document.getElementById('countdownTimer');
+        const bgVideo = document.getElementById('bgVideo');
+        
+        // Batas karakter
+        const MAX_CHARS = 2000;
+        let countdownActive = false;
+        let countdownTime = 60; // 1 menit dalam detik
+        
+        // Inisialisasi particles.js
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: "#ff3333" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#ff6666",
+                    opacity: 0.2,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "repulse" },
+                    onclick: { enable: true, mode: "push" },
+                    resize: true
+                }
+            },
+            retina_detect: true
+        });
+        
+        // Fungsi untuk mendapatkan tanggal dan waktu sekarang
+        function getCurrentDateTime() {
+            const now = new Date();
+            const date = now.toLocaleDateString('id-ID', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+            const time = now.toLocaleTimeString('id-ID', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            return { date, time };
+        }
+        
+        // Fungsi untuk membuat format pesan Telegram
+        function createTelegramMessage(userMessage) {
+            const { date, time } = getCurrentDateTime();
+            const randomPanel = Math.floor(Math.random() * 5) + 1;
+            
+            return `╔══════════════════╗
+║ ✅REQUEST KALIAN WOK
+╠══════════════════╣
+║
+║👤Nama: Jier Ada Anonim
+║🖥Panel: ${randomPanel}
+║⚙Service: Website Request
+║📆Tanggal: ${date}
+║⏳Runtime: ${time}
+║
+╠══════════════════╣
+║👻 TEMPAT REQUEST KALIAN
+╠══════════════════╣
+║${userMessage}
+╚══════════════════╝`;
+        }
+        
+        // Update karakter count
+        messageTextarea.addEventListener('input', function() {
+            const length = this.value.length;
+            charCount.textContent = `${length}/${MAX_CHARS} karakter`;
+            
+            // Ubah warna berdasarkan jumlah karakter
+            if (length > MAX_CHARS * 0.9) {
+                charCount.className = 'char-count danger';
+            } else if (length > MAX_CHARS * 0.75) {
+                charCount.className = 'char-count warning';
+            } else {
+                charCount.className = 'char-count';
+            }
+        });
+        
+        // Fungsi untuk menampilkan status
+        function showStatus(message, type) {
+            statusMessage.textContent = message;
+            statusContainer.className = 'status-container active ' + type;
+            
+            // Sembunyikan status setelah 5 detik untuk tipe sukses
+            if (type === 'status-success') {
+                setTimeout(() => {
+                    statusContainer.classList.remove('active');
+                    // Kembalikan pesan default
+                    setTimeout(() => {
+                        statusMessage.textContent = 'Request Free Dizz Siap Dipakai Oleh Anda Sekalian.';
+                        statusContainer.className = 'status-container';
+                    }, 500);
+                }, 5000);
+            }
+        }
+        
+        // Fungsi untuk countdown timer
+        function startCountdown() {
+            countdownActive = true;
+            sendButton.disabled = true;
+            countdownTimer.style.display = 'block';
+            
+            const countdownInterval = setInterval(() => {
+                const minutes = Math.floor(countdownTime / 60);
+                const seconds = countdownTime % 60;
+                
+                countdownTimer.textContent = `⏳ Tunggu ${minutes}:${seconds < 10 ? '0' : ''}${seconds} sebelum mengirim request lagi`;
+                
+                if (countdownTime <= 0) {
+                    clearInterval(countdownInterval);
+                    countdownActive = false;
+                    sendButton.disabled = false;
+                    countdownTimer.style.display = 'none';
+                    countdownTime = 60;
+                    sendButton.innerHTML = '<i class="fas fa-paper-plane"></i> Kirim Request';
+                } else {
+                    countdownTime--;
+                }
+            }, 1000);
+        }
+        
+        // Fungsi untuk mengirim pesan ke Telegram
+        async function sendMessageToTelegram() {
+            const message = messageTextarea.value.trim();
+            
+            // Validasi pesan
+            if (!message) {
+                showStatus('Silakan tulis request terlebih dahulu!', 'status-error');
+                messageTextarea.focus();
+                return;
+            }
+            
+            if (message.length > MAX_CHARS) {
+                showStatus(`Request terlalu panjang. Maksimal ${MAX_CHARS} karakter!`, 'status-error');
+                return;
+            }
+            
+            if (countdownActive) {
+                showStatus('Tunggu hingga countdown selesai sebelum mengirim request lagi!', 'status-error');
+                return;
+            }
+            
+            // Tampilkan loader
+            loader.classList.add('active');
+            sendButton.disabled = true;
+            
+            try {
+                // Buat format pesan untuk Telegram
+                const telegramMessage = createTelegramMessage(message);
+                
+                // Kirim pesan ke bot Telegram menggunakan API
+                const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: OWNER_ID,
+                        text: telegramMessage,
+                        parse_mode: 'HTML'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.ok) {
+                    showStatus('✅ Request berhasil dikirim ke Bot Telegram!', 'status-success');
+                    messageTextarea.value = '';
+                    charCount.textContent = `0/${MAX_CHARS} karakter`;
+                    
+                    // Mulai countdown
+                    startCountdown();
+                } else {
+                    console.error('Error dari Telegram API:', data);
+                    showStatus(`❌ Gagal mengirim request: ${data.description || 'Unknown error'}`, 'status-error');
+                    sendButton.disabled = false;
+                }
+            } catch (error) {
+                console.error('Error mengirim request:', error);
+                showStatus('❌ Gagal mengirim request. Periksa koneksi internet Anda.', 'status-error');
+                sendButton.disabled = false;
+            } finally {
+                // Sembunyikan loader
+                loader.classList.remove('active');
+            }
+        }
+        
+        // Fungsi untuk menghapus pesan
+        function clearMessage() {
+            messageTextarea.value = '';
+            charCount.textContent = `0/${MAX_CHARS} karakter`;
+            messageTextarea.focus();
+            statusContainer.classList.remove('active');
+        }
+        
+        // Event listener untuk tombol
+        sendButton.addEventListener('click', sendMessageToTelegram);
+        clearButton.addEventListener('click', clearMessage);
+        
+        // Event listener untuk tombol Enter (Ctrl+Enter untuk mengirim)
+        messageTextarea.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'Enter') {
+                sendMessageToTelegram();
+            }
+        });
+        
+        // Otomatis play video saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            // Coba play video
+            const playVideo = () => {
+                if (bgVideo.paused) {
+                    bgVideo.play().catch(e => {
+                        console.log("Video autoplay diblokir, menunggu interaksi user");
+                    });
+                }
+            };
+            
+            // Coba play sekarang
+            playVideo();
+            
+            // Coba play setelah interaksi user
+            document.addEventListener('click', playVideo);
+            document.addEventListener('touchstart', playVideo);
+            document.addEventListener('keydown', playVideo);
+        });
+        
+        // Tampilkan status default saat halaman dimuat
+        setTimeout(() => {
+            statusContainer.classList.add('active');
+        }, 1000);
+        
+        // Konversi ke APK - Informasi
+        console.log('Untuk konversi ke APK:');
+        console.log('1. Gunakan tools seperti:');
+        console.log('   - Website2APK Builder');
+        console.log('   - Apache Cordova');
+        console.log('   - React Native WebView');
+        console.log('2. Atau upload ke Play Store dengan WebView wrapper');
+        console.log('3. Bot Token:', BOT_TOKEN ? '✅ Terkonfigurasi' : '❌ Tidak ada');
+        console.log('4. Owner ID:', OWNER_ID ? '✅ Terkonfigurasi' : '❌ Tidak ada');
+    </script>
+</body>
+</html>
